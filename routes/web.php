@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ArtikelAdminController;
 use App\Http\Controllers\Admin\PendaftaranAdminController;
 use App\Http\Controllers\Admin\GaleriController;
+use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\ArtikelController;
 use App\Http\Controllers\HomeController;
@@ -95,6 +96,12 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::put('/galeri/{galeri}', [GaleriController::class, 'update'])->name('galeri.update');
         Route::post('/galeri/{galeri}/geser', [GaleriController::class, 'geser'])->name('galeri.geser');
         Route::delete('/galeri/{galeri}', [GaleriController::class, 'destroy'])->name('galeri.destroy');
+
+        Route::get('/guru', [GuruController::class, 'index'])->name('guru.index');
+        Route::post('/guru', [GuruController::class, 'store'])->name('guru.store');
+        Route::put('/guru/{guru}', [GuruController::class, 'update'])->name('guru.update');
+        Route::post('/guru/{guru}/geser', [GuruController::class, 'geser'])->name('guru.geser');
+        Route::delete('/guru/{guru}', [GuruController::class, 'destroy'])->name('guru.destroy');
 
         Route::get('/pengaturan/sekolah', [PengaturanController::class, 'editSekolah'])
             ->name('pengaturan.sekolah');

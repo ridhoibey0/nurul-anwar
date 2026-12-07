@@ -19,6 +19,9 @@ class Gambar
     /** Sisi kanvas logo. Cukup besar untuk layar beresolusi tinggi. */
     public const SISI_LOGO = 512;
 
+    /** Foto guru tampil sebagai lingkaran kecil; tidak perlu sebesar foto galeri. */
+    public const SISI_GURU = 600;
+
     public const MUTU = 78;
 
     /**
@@ -26,7 +29,7 @@ class Gambar
      * Bila GD tidak ada atau formatnya tak dikenal, pemanggil harus menyalin
      * berkas aslinya sendiri.
      */
-    public static function kecilkan(UploadedFile $berkas, string $tujuan): bool
+    public static function kecilkan(UploadedFile $berkas, string $tujuan, int $sisiMaks = self::SISI_MAKS): bool
     {
         if (! function_exists('imagecreatetruecolor')) {
             return false;
@@ -40,7 +43,7 @@ class Gambar
 
         $lebar = imagesx($sumber);
         $tinggi = imagesy($sumber);
-        $skala = min(1, static::SISI_MAKS / max($lebar, $tinggi));
+        $skala = min(1, $sisiMaks / max($lebar, $tinggi));
 
         $lebarBaru = max(1, (int) round($lebar * $skala));
         $tinggiBaru = max(1, (int) round($tinggi * $skala));

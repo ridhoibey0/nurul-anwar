@@ -40,6 +40,7 @@
                     ['label' => 'Ringkasan', 'url' => route('admin.dashboard'), 'ikon' => 'dashboard', 'aktif' => request()->routeIs('admin.dashboard')],
                     ['label' => 'Data Pendaftar', 'url' => route('admin.pendaftaran.index'), 'ikon' => 'daftar', 'aktif' => request()->routeIs('admin.pendaftaran.*')],
                     ['label' => 'Galeri Foto', 'url' => route('admin.galeri.index'), 'ikon' => 'foto', 'aktif' => request()->routeIs('admin.galeri.*')],
+                    ['label' => 'Guru', 'url' => route('admin.guru.index'), 'ikon' => 'pengguna', 'aktif' => request()->routeIs('admin.guru.*')],
                     ['label' => 'Blog', 'url' => route('admin.artikel.index'), 'ikon' => 'pensil', 'aktif' => request()->routeIs('admin.artikel.*')],
                     ['label' => 'Identitas Sekolah', 'url' => route('admin.pengaturan.sekolah'), 'ikon' => 'peta', 'aktif' => request()->routeIs('admin.pengaturan.sekolah*')],
                     ['label' => 'Pengaturan PPDB', 'url' => route('admin.pengaturan.edit'), 'ikon' => 'roda-gigi', 'aktif' => request()->routeIs('admin.pengaturan.edit')],

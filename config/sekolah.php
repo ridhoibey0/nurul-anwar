@@ -20,7 +20,6 @@ return [
     'nama_pendek' => env('SCHOOL_SHORT_NAME', 'RA Nurul Anwar'),
     'tagline' => env('SCHOOL_TAGLINE', 'Menumbuhkan Cinta Belajar Sejak Dini'),
     'tahun_berdiri' => (int) env('SCHOOL_FOUNDED_YEAR', 2005),
-    'jumlah_guru' => env('SCHOOL_TEACHER_COUNT', '6'),
     'akreditasi' => env('SCHOOL_ACCREDITATION', 'B'),
 
     /*

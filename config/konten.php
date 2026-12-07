@@ -69,19 +69,7 @@ return [
 
     // Foto kegiatan tidak lagi di sini: dikelola dari Panel Admin > Galeri Foto.
 
-    /*
-    | Isi 'gambar' dengan path foto bila sudah tersedia, misalnya
-    | 'images/guru/yani-dewi-fatimah.jpg'. Selama masih null, website
-    | menampilkan inisial nama di atas lingkaran berwarna.
-    */
-    'guru' => [
-        ['nama' => 'Yani Dewi Fatimah, S.Pd.', 'peran' => 'Kepala RA', 'gambar' => null],
-        ['nama' => 'Mela Siti Maryam, S.Pd.', 'peran' => 'Guru', 'gambar' => null],
-        ['nama' => 'Deti Kushendiani, S.Pd.', 'peran' => 'Guru', 'gambar' => null],
-        ['nama' => 'Ida Komalasari', 'peran' => 'Guru', 'gambar' => null],
-        ['nama' => 'Pipit Sopiah', 'peran' => 'Guru', 'gambar' => null],
-        ['nama' => 'Iis Setiawati, S.Pd.I.', 'peran' => 'Guru', 'gambar' => null],
-    ],
+    // Daftar guru tidak lagi di sini: dikelola dari Panel Admin > Guru.
 
     /*
     | Kutipan orang tua yang sungguh-sungguh pernah mengatakannya, dan sudah

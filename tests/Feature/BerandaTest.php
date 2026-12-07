@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Guru;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -35,9 +36,10 @@ class BerandaTest extends TestCase
 
     public function test_statistik_mengikuti_jumlah_guru_dan_jenjang_yang_terdaftar(): void
     {
+        // Enam guru awal dimasukkan oleh migrasi tabel guru.
         $this->get('/')
             ->assertOk()
-            ->assertSee((string) count(config('konten.guru')))
+            ->assertSee((string) Guru::query()->tampil()->count())
             ->assertSee('Guru &amp; Kepala RA', false)
             ->assertSee('Jenjang Program');
     }

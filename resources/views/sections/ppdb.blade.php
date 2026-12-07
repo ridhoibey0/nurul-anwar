@@ -50,10 +50,12 @@
                         >
                     </div>
 
-                    <div class="absolute -bottom-4 -left-4 rounded-2xl bg-white px-4 py-3 bayang-kartu">
-                        <p class="font-display text-lg text-hijau-700">{{ config('sekolah.jumlah_guru') }} guru</p>
-                        <p class="text-[11px] text-tinta-lembut">siap mendampingi</p>
-                    </div>
+                    @if ($guru->isNotEmpty())
+                        <div class="absolute -bottom-4 -left-4 rounded-2xl bg-white px-4 py-3 bayang-kartu">
+                            <p class="font-display text-lg text-hijau-700">{{ $guru->count() }} guru</p>
+                            <p class="text-[11px] text-tinta-lembut">siap mendampingi</p>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

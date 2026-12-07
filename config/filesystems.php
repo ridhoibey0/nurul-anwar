@@ -46,6 +46,15 @@ return [
             'report' => false,
         ],
 
+        'guru' => [
+            'driver' => 'local',
+            'root' => public_path('images/guru'),
+            'url' => '/images/guru',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         /*
         | Logo dan gambar bagikan yang diunggah panitia dari panel admin.
         | Lihat App\Support\Merek.
