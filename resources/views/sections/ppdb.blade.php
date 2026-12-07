@@ -43,8 +43,8 @@
                 <div class="relative mx-auto w-full max-w-[260px]">
                     <div class="aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-kuning-300 bayang-kartu">
                         <img
-                            src="{{ asset('images/kiddies/teacher-mom-hero.png') }}"
-                            alt="Guru {{ config('sekolah.nama_pendek') }}"
+                            src="{{ asset('images/sekolah/rombongan-santri.jpg') }}"
+                            alt="Siswa dan guru {{ config('sekolah.nama_pendek') }}"
                             class="h-full w-full object-cover"
                             loading="lazy"
                         >

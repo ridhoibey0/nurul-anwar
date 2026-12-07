@@ -3,7 +3,7 @@
     <div class="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-10">
         <div class="muncul relative mx-auto w-full max-w-sm">
             <div class="aspect-[4/5] overflow-hidden blob-a bg-hijau-200 bayang-kartu">
-                <img src="{{ asset('images/kiddies/mother-daughter.png') }}" alt="Ibu dan anak" class="h-full w-full object-cover" loading="lazy">
+                <img src="{{ asset('images/sekolah/wisuda-ra.jpg') }}" alt="Wisuda siswa RA" class="h-full w-full object-cover" loading="lazy">
             </div>
         </div>
 

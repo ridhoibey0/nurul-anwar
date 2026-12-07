@@ -43,7 +43,7 @@
             </div>
 
             <div class="muncul mt-12 flex flex-col items-center justify-center gap-4 rounded-[2.5rem] bg-white/5 p-8 text-center ring-1 ring-white/10 sm:flex-row sm:text-left">
-                <img src="{{ asset('images/kiddies/mother-daughter.png') }}" alt="" class="h-20 w-20 rounded-full object-cover ring-4 ring-white/20" loading="lazy">
+                <img src="{{ asset('images/sekolah/halaman-sekolah.jpg') }}" alt="" class="h-20 w-20 rounded-full object-cover ring-4 ring-white/20" loading="lazy">
                 <p class="max-w-xl text-sm leading-relaxed text-hijau-100">
                     Ingin melihat langsung suasana kelas? Kabari kami lewat WhatsApp untuk
                     mengatur waktu kunjungan.

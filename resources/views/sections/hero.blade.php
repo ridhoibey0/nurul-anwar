@@ -52,18 +52,18 @@
         {{-- Foto utama + bingkai dekoratif --}}
         <div class="relative mx-auto mt-14 max-w-3xl sm:mt-16">
             <div class="pointer-events-none absolute -left-4 top-6 hidden h-32 w-28 -rotate-12 overflow-hidden rounded-[2.5rem] bg-langit-400 bayang-kartu sm:block lg:-left-16 lg:h-40 lg:w-36">
-                <img src="{{ asset('images/kiddies/kids-b.png') }}" alt="Anak-anak belajar bersama" class="h-full w-full object-cover" loading="lazy">
+                <img src="{{ asset('images/sekolah/kelas-menulis.jpg') }}" alt="Siswa belajar menulis di kelas" class="h-full w-full object-cover" loading="lazy">
             </div>
 
             <div class="pointer-events-none absolute -right-4 top-20 hidden h-32 w-28 rotate-6 overflow-hidden rounded-[2.5rem] bg-kuning-400 bayang-kartu sm:block lg:-right-16 lg:h-40 lg:w-36">
-                <img src="{{ asset('images/kiddies/kids-a.png') }}" alt="Anak-anak bermain di kelas" class="h-full w-full object-cover" loading="lazy">
+                <img src="{{ asset('images/sekolah/karya-mewarnai.jpg') }}" alt="Siswa menunjukkan hasil mewarnai" class="h-full w-full object-cover" loading="lazy">
             </div>
 
             <div class="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[3rem] bg-kuning-300 bayang-kartu ring-8 ring-white/10 sm:aspect-[16/10]">
                 <img
-                    src="{{ asset('images/kiddies/girl-red-thumb.png') }}"
-                    alt="Siswa {{ config('sekolah.nama_pendek') }} tersenyum"
-                    class="h-full w-full object-cover object-top"
+                    src="{{ asset('images/sekolah/halaman-sekolah.jpg') }}"
+                    alt="Siswa dan guru {{ config('sekolah.nama_pendek') }} di halaman sekolah"
+                    class="h-full w-full object-cover"
                     fetchpriority="high"
                 >
             </div>

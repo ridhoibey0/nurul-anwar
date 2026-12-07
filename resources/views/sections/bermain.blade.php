@@ -5,19 +5,19 @@
             <div class="grid grid-cols-2 gap-4 sm:gap-5">
                 <div class="space-y-4 sm:space-y-5">
                     <div class="aspect-[3/4] overflow-hidden rounded-[2.5rem] bg-hijau-200 bayang-lembut">
-                        <img src="{{ asset('images/kiddies/girl-scissors.png') }}" alt="Anak berkreasi dengan gunting dan kertas" class="h-full w-full object-cover" loading="lazy">
+                        <img src="{{ asset('images/sekolah/kelas-menulis.jpg') }}" alt="Siswa belajar menulis di kelas" class="h-full w-full object-cover" loading="lazy">
                     </div>
                     <div class="aspect-square overflow-hidden rounded-[2rem] bg-kuning-300 bayang-lembut">
-                        <img src="{{ asset('images/kiddies/boy-pink.png') }}" alt="Anak tersenyum di kelas" class="h-full w-full object-cover" loading="lazy">
+                        <img src="{{ asset('images/sekolah/karya-mewarnai.jpg') }}" alt="Hasil karya mewarnai siswa" class="h-full w-full object-cover" loading="lazy">
                     </div>
                 </div>
 
                 <div class="space-y-4 pt-10 sm:space-y-5">
                     <div class="aspect-square overflow-hidden rounded-[2rem] bg-langit-200 bayang-lembut">
-                        <img src="{{ asset('images/kiddies/kids-a.png') }}" alt="Anak-anak bermain bersama" class="h-full w-full object-cover" loading="lazy">
+                        <img src="{{ asset('images/sekolah/pentas-pelepasan.jpg') }}" alt="Pentas pelepasan siswa" class="h-full w-full object-cover" loading="lazy">
                     </div>
                     <div class="aspect-[3/4] overflow-hidden rounded-[2.5rem] bg-koral-100 bayang-lembut">
-                        <img src="{{ asset('images/kiddies/teacher-reading.png') }}" alt="Guru membacakan cerita" class="h-full w-full object-cover" loading="lazy">
+                        <img src="{{ asset('images/sekolah/rombongan-santri.jpg') }}" alt="Siswa dan guru di depan sekolah" class="h-full w-full object-cover" loading="lazy">
                     </div>
                 </div>
             </div>
