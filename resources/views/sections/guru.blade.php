@@ -25,7 +25,7 @@
                     <div class="flex w-[calc(50%-0.75rem)] flex-col items-center text-center sm:w-36">
                         <div class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full ring-4 ring-hijau-200 sm:h-28 sm:w-28 {{ $orang->foto_url ? 'bg-hijau-100' : $latar }}">
                             @if ($orang->foto_url)
-                                <img src="{{ $orang->foto_url }}" alt="{{ $orang->nama }}" class="h-full w-full object-cover" loading="lazy">
+                                <img src="{{ $orang->foto_url }}" alt="{{ $orang->nama }}" style="{{ $orang->foto_gaya }}" class="h-full w-full object-cover" loading="lazy">
                             @else
                                 <span class="font-display text-2xl sm:text-3xl" aria-hidden="true">{{ $orang->inisial }}</span>
                             @endif

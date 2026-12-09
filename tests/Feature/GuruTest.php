@@ -259,4 +259,75 @@ class GuruTest extends TestCase
         $this->assertDatabaseMissing('guru', ['id' => $guru->id]);
         Storage::disk('guru')->assertMissing('lama.jpg');
     }
+
+    public function test_posisi_dan_perbesaran_foto_tersimpan(): void
+    {
+        $guru = Guru::factory()->create(['foto' => 'images/guru/ada.jpg']);
+
+        $this->actingAs(User::factory()->create())
+            ->put('/admin/guru/'.$guru->id, [
+                'nama' => $guru->nama,
+                'peran' => $guru->peran,
+                'tampil' => '1',
+                'foto_x' => '30',
+                'foto_y' => '20',
+                'foto_zoom' => '150',
+            ])
+            ->assertRedirect('/admin/guru');
+
+        $guru->refresh();
+
+        $this->assertSame([30, 20, 150], [$guru->foto_x, $guru->foto_y, $guru->foto_zoom]);
+    }
+
+    public function test_posisi_foto_dipakai_di_beranda(): void
+    {
+        Guru::factory()->create([
+            'foto' => 'images/guru/ada.jpg',
+            'foto_x' => 30,
+            'foto_y' => 20,
+            'foto_zoom' => 150,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('object-position: 30% 20%; transform-origin: 30% 20%; transform: scale(1.5);', false);
+    }
+
+    public function test_posisi_foto_di_luar_batas_ditolak(): void
+    {
+        $guru = Guru::factory()->create(['foto' => 'images/guru/ada.jpg']);
+
+        $this->actingAs(User::factory()->create())
+            ->put('/admin/guru/'.$guru->id, [
+                'nama' => $guru->nama,
+                'peran' => $guru->peran,
+                'foto_x' => '150',
+                'foto_zoom' => '50',
+            ])
+            ->assertSessionHasErrorsIn('guru'.$guru->id, ['foto_x', 'foto_zoom']);
+
+        $this->assertSame(50, $guru->refresh()->foto_x);
+    }
+
+    public function test_menghapus_foto_mengembalikan_posisi_ke_tengah(): void
+    {
+        Storage::fake('guru');
+        $guru = Guru::factory()->create(['foto' => 'images/guru/lama.jpg', 'foto_x' => 10, 'foto_y' => 90, 'foto_zoom' => 200]);
+
+        $this->actingAs(User::factory()->create())
+            ->put('/admin/guru/'.$guru->id, [
+                'nama' => $guru->nama,
+                'peran' => $guru->peran,
+                'tampil' => '1',
+                'hapus_foto' => '1',
+                'foto_x' => '10',
+                'foto_y' => '90',
+                'foto_zoom' => '200',
+            ]);
+
+        $guru->refresh();
+
+        $this->assertSame([null, 50, 50, 100], [$guru->foto, $guru->foto_x, $guru->foto_y, $guru->foto_zoom]);
+    }
 }

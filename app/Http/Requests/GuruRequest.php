@@ -33,6 +33,9 @@ class GuruRequest extends FormRequest
             'nama' => ['required', 'string', 'max:120'],
             'peran' => ['required', 'string', 'max:80'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
+            'foto_x' => ['nullable', 'integer', 'between:0,100'],
+            'foto_y' => ['nullable', 'integer', 'between:0,100'],
+            'foto_zoom' => ['nullable', 'integer', 'between:100,300'],
         ];
     }
 
@@ -49,6 +52,9 @@ class GuruRequest extends FormRequest
             'foto.image' => 'Foto harus berupa gambar (JPG, PNG, atau WEBP).',
             'foto.mimes' => 'Foto harus berupa gambar (JPG, PNG, atau WEBP).',
             'foto.max' => 'Ukuran foto maksimal 8 MB.',
+            'foto_x.between' => 'Posisi foto tidak valid. Muat ulang halaman lalu coba lagi.',
+            'foto_y.between' => 'Posisi foto tidak valid. Muat ulang halaman lalu coba lagi.',
+            'foto_zoom.between' => 'Perbesaran foto harus antara 100% dan 300%.',
         ];
     }
 }

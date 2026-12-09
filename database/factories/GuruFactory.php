@@ -21,6 +21,9 @@ class GuruFactory extends Factory
             'nama' => fake()->name(),
             'peran' => 'Guru',
             'foto' => null,
+            'foto_x' => 50,
+            'foto_y' => 50,
+            'foto_zoom' => 100,
             'urutan' => fake()->numberBetween(1, 50),
             'tampil' => true,
         ];

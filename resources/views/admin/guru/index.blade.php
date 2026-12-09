@@ -82,14 +82,20 @@
                     $dariFormIni = (int) old('_guru') === $guru->id;
                 @endphp
 
-                <div class="flex flex-col rounded-[1.75rem] bg-white bayang-lembut">
+                <div
+                    class="flex flex-col rounded-[1.75rem] bg-white bayang-lembut"
+                    x-data="pengaturFoto({
+                        src: @js($guru->foto_url),
+                        x: {{ $dariFormIni ? (int) old('foto_x', $guru->foto_x) : $guru->foto_x }},
+                        y: {{ $dariFormIni ? (int) old('foto_y', $guru->foto_y) : $guru->foto_y }},
+                        zoom: {{ $dariFormIni ? (int) old('foto_zoom', $guru->foto_zoom) : $guru->foto_zoom }},
+                    })"
+                >
                     <div class="flex items-center gap-4 p-5 pb-0">
                         <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full ring-4 ring-hijau-100 {{ $guru->foto ? 'bg-hijau-100' : $warnaInisial[$i % 4] }} {{ $guru->tampil ? '' : 'opacity-40 grayscale' }}">
-                            @if ($guru->foto_url)
-                                <img src="{{ $guru->foto_url }}" alt="{{ $guru->nama }}" class="h-full w-full object-cover">
-                            @else
-                                <span class="font-display text-2xl" aria-hidden="true">{{ $guru->inisial }}</span>
-                            @endif
+                            <img x-show="src" x-cloak :src="src" :style="gaya" @if ($guru->foto_url) src="{{ $guru->foto_url }}" style="{{ $guru->foto_gaya }}" @endif
+                                 alt="{{ $guru->nama }}" class="h-full w-full object-cover" draggable="false">
+                            <span x-show="!src" @if ($guru->foto_url) style="display:none" @endif class="font-display text-2xl" aria-hidden="true">{{ $guru->inisial }}</span>
                         </div>
 
                         <div class="min-w-0 flex-1">
@@ -147,7 +153,43 @@
                         <label for="foto-{{ $guru->id }}" class="mt-3 block text-xs font-semibold text-tinta">
                             {{ $guru->foto ? 'Ganti foto' : 'Unggah foto' }}
                         </label>
-                        <input id="foto-{{ $guru->id }}" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="{{ $kolomBerkas }}">
+                        <input id="foto-{{ $guru->id }}" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="{{ $kolomBerkas }}"
+                               @change="pilihBerkas($event)">
+
+                        {{-- Pengatur posisi foto di dalam lingkaran --}}
+                        <div x-show="src" x-cloak class="mt-4 rounded-2xl bg-hijau-50/60 p-4">
+                            <p class="text-xs font-semibold text-tinta">Atur posisi foto</p>
+                            <p class="mt-0.5 text-[11px] text-tinta-lembut">Seret foto di lingkaran, lalu atur perbesarannya. Klik Simpan bila sudah pas.</p>
+
+                            <div class="mt-3 flex items-center gap-4">
+                                <div
+                                    class="relative h-32 w-32 shrink-0 cursor-grab touch-none select-none overflow-hidden rounded-full bg-hijau-100 ring-4 ring-white active:cursor-grabbing"
+                                    @pointerdown="mulaiSeret($event)"
+                                    @pointermove="seret($event)"
+                                    @pointerup="selesaiSeret($event)"
+                                    @pointercancel="selesaiSeret($event)"
+                                >
+                                    <img :src="src" :style="gaya" alt="" class="pointer-events-none h-full w-full object-cover" draggable="false">
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+                                    <label for="zoom-{{ $guru->id }}" class="flex justify-between text-[11px] font-semibold text-tinta">
+                                        <span>Perbesar</span>
+                                        <span x-text="zoom + '%'"></span>
+                                    </label>
+                                    <input id="zoom-{{ $guru->id }}" type="range" min="100" max="300" step="5" x-model.number="zoom"
+                                           class="mt-1 w-full accent-koral-500">
+
+                                    <button type="button" @click="aturUlang()" class="mt-2 text-xs font-semibold text-hijau-700 hover:underline">
+                                        Kembalikan ke tengah
+                                    </button>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="foto_x" :value="x">
+                            <input type="hidden" name="foto_y" :value="y">
+                            <input type="hidden" name="foto_zoom" :value="zoom">
+                        </div>
 
                         @if ($guru->foto)
                             <label class="mt-2 flex items-center gap-2 text-sm text-tinta">

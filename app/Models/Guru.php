@@ -18,6 +18,9 @@ class Guru extends Model
     {
         return [
             'tampil' => 'boolean',
+            'foto_x' => 'integer',
+            'foto_y' => 'integer',
+            'foto_zoom' => 'integer',
         ];
     }
 
@@ -35,6 +38,19 @@ class Guru extends Model
     public function getFotoUrlAttribute(): ?string
     {
         return $this->foto ? asset($this->foto) : null;
+    }
+
+    /**
+     * Gaya CSS untuk <img> foto guru: titik fokus dan perbesaran yang diatur
+     * panitia. Dipakai di beranda dan panel admin supaya hasilnya sama.
+     */
+    public function getFotoGayaAttribute(): string
+    {
+        $x = max(0, min(100, $this->foto_x ?? 50));
+        $y = max(0, min(100, $this->foto_y ?? 50));
+        $zoom = max(100, min(300, $this->foto_zoom ?? 100)) / 100;
+
+        return "object-position: {$x}% {$y}%; transform-origin: {$x}% {$y}%; transform: scale({$zoom});";
     }
 
     /** Dua huruf awal nama, dipakai selama foto belum diunggah. */

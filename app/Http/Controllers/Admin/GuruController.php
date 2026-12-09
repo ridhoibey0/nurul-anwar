@@ -58,6 +58,13 @@ class GuruController extends Controller
         $data = $request->safe()->only(['nama', 'peran']);
         $data['tampil'] = $request->boolean('tampil');
 
+        // Posisi foto hanya dikirim bila formulirnya memuat pengatur posisi.
+        foreach (['foto_x', 'foto_y', 'foto_zoom'] as $kolom) {
+            if ($request->filled($kolom)) {
+                $data[$kolom] = $request->integer($kolom);
+            }
+        }
+
         if ($berkas = $request->file('foto')) {
             $foto = $this->simpan($berkas, $data['nama']);
 
@@ -71,7 +78,7 @@ class GuruController extends Controller
             $data['foto'] = $foto;
         } elseif ($request->boolean('hapus_foto')) {
             $this->hapusFoto($guru);
-            $data['foto'] = null;
+            $data = ['foto' => null, 'foto_x' => 50, 'foto_y' => 50, 'foto_zoom' => 100] + $data;
         }
 
         $guru->update($data);
